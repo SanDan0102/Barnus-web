@@ -1,6 +1,17 @@
 @font-face {
-    font-family:'myFont';
-    src: url('Supreme_Complete/Fonts/WEB/fonts/Supreme-Regular.woff2') format('woff2'),
+    font-family: 'Supreme';
+    src: url('Supreme_Complete/Fonts/WEB/fonts/Supreme-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Supreme';
+    src: url('Supreme_Complete/Fonts/WEB/fonts/Supreme-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
 }
 
 /* =============================================
@@ -19,7 +30,7 @@
 body {
     margin: 0;
     background-color: #efefef;
-    font-family: 'myFont';
+    font-family: 'Supreme', sans-serif;
 }
 
 
