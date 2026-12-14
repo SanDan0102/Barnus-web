@@ -56,41 +56,60 @@ function getNextPicture(pictures) {
     return lastPicture;
 }
 
-function changePicture(pictureElement, pictures) {
+function changePicture(pictureElement, pictures, animate = true) {
     const nextPicture = getNextPicture(pictures);
-    const oldPicture = pictureElement.cloneNode(true);
-    const pictureBounds = pictureElement.getBoundingClientRect();
+    const shouldFade = animate && pictureElement.complete && pictureElement.naturalWidth > 0;
+    let oldPicture = null;
     const nextImage = new Image();
+    const isStandingPicture = pictureElement.id === "standingpic";
 
     pictureElement.style.border = "10px solid #efefef";
-    pictureElement.style.borderLeft = "0";
+    pictureElement.style.borderLeft = isStandingPicture ? "10px solid #efefef" : "0";
 
-    oldPicture.removeAttribute("id");
-    oldPicture.className = "picture-fade-overlay";
-    oldPicture.style.left = `${pictureBounds.left}px`;
-    oldPicture.style.top = `${pictureBounds.top}px`;
-    oldPicture.style.width = `${pictureBounds.width}px`;
-    oldPicture.style.height = `${pictureBounds.height}px`;
-    oldPicture.style.border = "10px solid #efefef";
-    oldPicture.style.borderLeft = "0";
-    document.body.appendChild(oldPicture);
+    if (shouldFade) {
+        oldPicture = pictureElement.cloneNode(true);
+        const pictureBounds = pictureElement.getBoundingClientRect();
+        const pictureStyles = window.getComputedStyle(pictureElement);
 
-    nextImage.onload = () => {
+        oldPicture.removeAttribute("id");
+        oldPicture.className = "picture-fade-overlay";
+        oldPicture.style.left = `${pictureBounds.left}px`;
+        oldPicture.style.top = `${pictureBounds.top}px`;
+        oldPicture.style.width = `${pictureBounds.width}px`;
+        oldPicture.style.height = `${pictureBounds.height}px`;
+        oldPicture.style.objectFit = pictureStyles.objectFit;
+        oldPicture.style.objectPosition = pictureStyles.objectPosition;
+        oldPicture.style.border = "10px solid #efefef";
+        oldPicture.style.borderLeft = isStandingPicture ? "10px solid #efefef" : "0";
+        document.body.appendChild(oldPicture);
+    }
+
+    const showNextPicture = () => {
         pictureElement.src = nextPicture;
         pictureElement.style.border = "10px solid #efefef";
-        pictureElement.style.borderLeft = "0";
+        pictureElement.style.borderLeft = isStandingPicture ? "10px solid #efefef" : "0";
         pictureElement.style.opacity = "1";
-        oldPicture.style.opacity = "0";
 
-        setTimeout(() => {
-            oldPicture.remove();
-        }, 2000);
+        if (oldPicture) {
+            oldPicture.style.opacity = "0";
+            setTimeout(() => {
+                oldPicture.remove();
+            }, 2000);
+        }
+    };
+
+    nextImage.onload = () => {
+        if (typeof nextImage.decode === "function") {
+            nextImage.decode().then(showNextPicture).catch(showNextPicture);
+        } else {
+            showNextPicture();
+        }
     };
 
     nextImage.src = nextPicture;
 }
 
-function checkOrientation() {
+function checkOrientation(animate = true) {
     const standingPicture = document.getElementById("standingpic");
     const layingPicture = document.getElementById("layingpic");
 
@@ -103,16 +122,16 @@ function checkOrientation() {
 
     if (orientation.matches) {
         standingPicture.style.display = "block";
-        changePicture(standingPicture, standingPictures);
+        changePicture(standingPicture, standingPictures, animate);
     }
     else{
         layingPicture.style.display = "block";
-        changePicture(layingPicture, layingPictures);
+        changePicture(layingPicture, layingPictures, animate);
     }
 }
 orientation.addEventListener("change", checkOrientation);
 
-checkOrientation();
+checkOrientation(false);
 setInterval(checkOrientation, 7000);
 
 function historyBack() {

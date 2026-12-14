@@ -288,16 +288,18 @@ body:has(#leftcontainer) {
     }
     #menu a { margin: 0; text-align: center; }
 
-    /* standingpic fills all remaining space — side to side, no scroll */
+    /* standingpic keeps a 2:3 ratio in the remaining portrait space */
     #standingpic {
         position: static;
         bottom: auto;
         left: auto;
         flex: 1 1 0;
         min-height: 0;
-        width: 100%;
-        max-width: none;
-        object-fit: cover;
+        width: auto;
+        height: 100%;
+        max-width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: contain;
         border: 10px solid #efefef;
         box-sizing: border-box;
     }
@@ -406,28 +408,30 @@ body:has(#leftcontainer) {
 
     #menu {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 12px 16px;
         font-size: 18px;
         padding: 0 5%;
         border-left: 10px solid #efefef;
         border-right: 10px solid #efefef;
-        margin-top: 0;
+        margin-top: 2%;
         margin-bottom: 3%;
         width: 100%;
     }
     #menu a { margin: 0; text-align: center; }
 
-    /* standingpic fills all remaining space — side to side, no scroll */
+    /* standingpic keeps a 2:3 ratio in the remaining portrait space */
     #standingpic {
         position: static;
         bottom: auto;
         left: auto;
         flex: 1 1 0;
         min-height: 0;
-        width: 100%;
-        max-width: none;
-        object-fit: cover;
+        width: auto;
+        height: 100%;
+        max-width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: contain;
         border: 10px solid #efefef;
         box-sizing: border-box;
     }
@@ -453,7 +457,7 @@ body:has(#leftcontainer) {
 
     #leftcontainer #menu {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 12px 16px;
         font-size: 18px;
         padding: 0 5%;
