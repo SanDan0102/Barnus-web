@@ -20,6 +20,85 @@ const standingPictures = [
 
 ];
 
+const siteTranslations = {
+    hu: {
+        home: "Kezdőlap",
+        about: "Rólam",
+        photos: "Fotóim",
+        languageToggle: "Language",
+        aboutTitle: "Rólam",
+        photosTitle: "Fotóim",
+        aboutImageAlt: "Rólam",
+        aboutParagraphs: [
+            "Török Barnabás vagyok, 2007-ben születtem Budapesten. A fényképezés és a képi világ kiskoromtól fogva érdekel; egy ideje leginkább a természet- és épületfotózás áll a szívemhez közel. Rendszerekben gondolkodom – a „nagy egész” átlátása és az apró részletek megismerése egyaránt foglalkoztat. A digitális fotózás mellett az analóg fotózást is érdekesnek találom: örülök az újnak, kedvelem a régit.",
+            "Középiskolai tanulmányaimat média-tömegkommunikáció szakon végeztem, és egyetemen is ezt az irányt folytatom. Az elmúlt évek során rendszeresen vettem részt tévés forgatásokon, valamint eseményfotózásokon; a fényképező(i)met pedig a szabadidőmben sem teszem le. Egy Canon EOS 2000D-vel és a Praktica Super TL1000-essel fényképezek.",
+            "Miért fotózom? – Az ok egyszerű, ez az egyik legkedvesebb hobbim. Szeretem megörökíteni a valóság különböző variációt. Megmutatom, milyen szemmel látom a világot. Rögzítem, amit értékesnek találok, legyen az egy színes tájkép, egy szürke épület apró részlete vagy egy csendéletszerű beállítás egy kihalt utcán.",
+            "Miért FrameNapló? – Szerettem volna egy olyan közösségimédia-oldalt és honlapot, ahol megoszthatom a fényképeimet. A frame szó a filmtekercsek képkockáira, a napló pedig a bejegyzések rendszerességére utal.",
+            "Bármilyen kérdésre, megkeresésre szívesen válaszolok. E-mail címem: torokbarnabas@frame-naplo.hu"
+        ]
+    },
+    en: {
+        home: "Home",
+        about: "About",
+        photos: "Photos",
+        languageToggle: "Nyelv",
+        aboutTitle: "About",
+        photosTitle: "Photos",
+        aboutImageAlt: "About me",
+        aboutParagraphs: [
+            "I am Barnabás Török, I was born in 2007 in Budapest, Hungary. I have been interested in photography and visual arts from a very young age; nowadays, nature and architectural photography are the closest to my heart. I think in systems – I care about both the bigger picture and the small details. Besides digital photography, I also find analog photography interesting: I enjoy the new, but I am fond of the old.",
+            "I studied Media and Communication in secondary school, and I am continuing in this field at university. Over the past few years, I have regularly taken part in TV productions and event photography, and I rarely put my camera down even in my free time. I take photographs with my Canon EOS 2000D and Praktica Super TL1000.",
+            "Why do I take photos? – The reason is simple. It is one of my favourite hobbies. I like to capture the different variations of reality. I show the world as I see it. I preserve what I find valuable, whether it is a colourful landscape, a small detail of a grey building, or an empty street.",
+            "Why FrameNapló? – I wanted to create a social media page and website where I can share my photographs. The word frame refers to the frames on photographic film, while napló (diary) symbolises the regularity of the posts.",
+            "I am happy to answer any questions or inquiries. My e-mail address: torokbarnabas@frame-naplo.hu"
+        ]
+    }
+};
+
+let currentLanguage = localStorage.getItem("site-language") === "en" ? "en" : "hu";
+
+function applyLanguage(language) {
+    const translations = siteTranslations[language];
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = translations[element.dataset.i18n];
+    });
+
+    const languageToggle = document.getElementById("languageToggle");
+    if (languageToggle) {
+        languageToggle.textContent = translations.languageToggle;
+    }
+
+    const aboutImage = document.querySelector("[data-i18n-alt='about']");
+    if (aboutImage) {
+        aboutImage.alt = translations.aboutImageAlt;
+    }
+
+    const aboutParagraphs = document.querySelectorAll("#bemutatkozas p");
+    aboutParagraphs.forEach((paragraph, index) => {
+        paragraph.textContent = translations.aboutParagraphs[index];
+    });
+
+    if (document.getElementById("bemutatkozas")) {
+        document.title = translations.aboutTitle;
+    } else if (document.getElementById("pictureDisplay")) {
+        document.title = translations.photosTitle;
+    }
+}
+
+applyLanguage(currentLanguage);
+
+const languageToggle = document.getElementById("languageToggle");
+if (languageToggle) {
+    languageToggle.addEventListener("click", (event) => {
+        event.preventDefault();
+        currentLanguage = currentLanguage === "hu" ? "en" : "hu";
+        localStorage.setItem("site-language", currentLanguage);
+        applyLanguage(currentLanguage);
+    });
+}
+
 const orientation = window.matchMedia("(orientation: portrait)");
 
 const pictureQueues = new Map();

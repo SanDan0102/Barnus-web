@@ -522,5 +522,5 @@ body:has(#leftcontainer) {
    RESPONSIVE — MEDIUM LANDSCAPE (laptops/desktops ≤ 1440px)
    ============================================= */
 @media (orientation: landscape) and (max-width: 1440px) {
-    #bemutatkozas p { font-size: 21px; }
+    #bemutatkozas p { font-size: clamp(16px, 1.4vw, 20px); }
 }
